@@ -25,7 +25,7 @@ async def get_forecast(date: str = Query(default=datetime.now().strftime("%Y/%m/
             raise HTTPException(status_code=400, detail="Invalid forecast path")
 
         # Check if directory exists
-        if not os.path.isdir(dir_path):
+        if not dir_path.is_dir():
             raise HTTPException(status_code=404, detail="Image directory not found for the specified date and country")
 
         # List files in the directory
